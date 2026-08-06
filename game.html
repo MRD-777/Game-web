@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>العب الآن — عرب بلاي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo"><span class="logo-mark">🎮</span><span>عرب بلاي</span></a>
+  <div class="search">
+    <span class="ico">🔍</span>
+    <input id="q" type="search" placeholder="ابحث عن لعبة…" autocomplete="off">
+    <div class="search-drop" id="drop"></div>
+  </div>
+  <nav class="head-links">
+    <a href="index.html">← كل الألعاب</a>
+    <a href="roblox.html" class="hot">🟥 روبلوكس</a>
+  </nav>
+</header>
+
+<div class="play-wrap">
+  <div class="play-main">
+    <div class="stage">
+      <div class="stage-bar">
+        <span class="g-emo" id="gEmo">🎮</span>
+        <span class="g-name" id="gName">تحميل…</span>
+        <div class="hud">
+          <span class="chip">النقاط: <b id="score">0</b></span>
+          <span class="chip best">الأفضل: <b id="best">0</b></span>
+          <span class="chip" id="label" style="display:none"></span>
+          <button class="icon-btn" id="btnRestart" title="إعادة">↻</button>
+          <button class="icon-btn" id="btnSound" title="الصوت">🔊</button>
+          <button class="icon-btn" id="btnFull" title="ملء الشاشة">⛶</button>
+        </div>
+      </div>
+
+      <div class="canvas-box" id="canvasBox">
+        <canvas id="game-canvas"></canvas>
+        <div class="overlay on" id="overlay">
+          <div class="ov-card">
+            <h3 id="ovTitle">جاهز للعب؟</h3>
+            <p id="ovSub">اضغط الزر للبدء</p>
+            <div class="sc" id="ovScore" style="display:none"></div>
+            <button class="btn" id="ovBtn">▶ ابدأ اللعب</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="touch-pad" id="touchPad">
+        <div class="dpad" id="dpad">
+          <button class="sp"></button><button data-k="ArrowUp">▲</button><button class="sp"></button>
+          <button data-k="ArrowRight">►</button><button class="sp"></button><button data-k="ArrowLeft">◄</button>
+          <button class="sp"></button><button data-k="ArrowDown">▼</button><button class="sp"></button>
+        </div>
+        <div class="act-btns" id="actBtns"></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2 id="iName">—</h2>
+      <p id="iDesc"></p>
+      <div class="how" id="iHow"></div>
+    </div>
+  </div>
+
+  <aside class="play-side">
+    <div class="sec-head"><h2 style="font-size:16px">🎲 ألعاب مشابهة</h2></div>
+    <div id="related"></div>
+  </aside>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<!-- حزم الألعاب -->
+<script src="games/pack-arcade1.js"></script>
+<script src="games/pack-arcade2.js"></script>
+<script src="games/pack-sports.js"></script>
+<script src="games/pack-shoot.js"></script>
+<script src="games/pack-puzzle1.js"></script>
+<script src="games/pack-puzzle2.js"></script>
+<script src="games/pack-board.js"></script>
+<script src="games/pack-brain.js"></script>
+<script src="js/app.js"></script>
+<script src="js/player.js"></script>
+</body>
+</html>

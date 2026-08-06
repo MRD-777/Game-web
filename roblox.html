@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أشهر ألعاب روبلوكس — عرب بلاي</title>
+<meta name="description" content="دليل عربي لأشهر ألعاب روبلوكس مع شرح لكل لعبة ورابط مباشر لصفحتها الرسمية على roblox.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+</head>
+<body>
+
+<header class="header">
+  <button class="burger" id="burger" aria-label="القائمة">☰</button>
+  <a href="index.html" class="logo"><span class="logo-mark">🎮</span><span>عرب بلاي</span></a>
+  <div class="search">
+    <span class="ico">🔍</span>
+    <input id="q" type="search" placeholder="ابحث عن لعبة…" autocomplete="off">
+    <div class="search-drop" id="drop"></div>
+  </div>
+  <nav class="head-links">
+    <a href="index.html">الرئيسية</a>
+    <a href="roblox.html" class="hot">🟥 روبلوكس</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <main class="main">
+    <section class="hero rbx-hero">
+      <div class="hero-in">
+        <h1>🟥 أشهر ألعاب روبلوكس</h1>
+        <p>دليل عربي لأفضل ١٢ لعبة روبلوكس يلعبها الملايين يوميًا — مع شرح مبسّط لكل لعبة ورابط مباشر لصفحتها الرسمية.</p>
+        <a class="btn ghost" href="index.html">🎮 جرّب ألعابنا المجانية</a>
+      </div>
+    </section>
+
+    <div class="rbx-note">
+      <b>لماذا لا تعمل ألعاب روبلوكس داخل الصفحة؟</b><br>
+      روبلوكس يمنع تقنيًا تشغيل ألعابه داخل المواقع الأخرى، ويتطلب تطبيق روبلوكس أو متصفح مع حساب مسجّل.
+      لذلك تفتح الأزرار هنا <b>الصفحة الرسمية للعبة على roblox.com</b> مباشرة — أي موقع يدّعي تشغيلها داخل صفحته
+      فهو غير رسمي وقد يكون خطرًا على حسابك.<br>
+      <b>تنبيه:</b> روبلوكس علامة تجارية مملوكة لـ Roblox Corporation، ولا يوجد أي ارتباط رسمي بيننا.
+    </div>
+
+    <div class="rbx-grid" id="rbxGrid"></div>
+
+    <section class="sec" style="margin-top:36px">
+      <div class="sec-head"><h2>🎮 وألعاب تعمل فورًا بدون تحميل</h2>
+        <a class="more" href="index.html">عرض الكل ←</a></div>
+      <div id="freeGrid"></div>
+    </section>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="fin">
+    <div><b>عرب بلاي</b>موقع ألعاب عربي مجاني بالكامل.</div>
+    <div><b>روابط</b><a href="index.html">الرئيسية</a> · <a href="roblox.html">روبلوكس</a></div>
+    <div><b>ملاحظة</b>روابط روبلوكس تفتح الموقع الرسمي roblox.com في نافذة جديدة.</div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const hues = [340, 210, 275, 25, 160, 50, 300, 190, 0, 120, 250, 30];
+  document.getElementById('rbxGrid').innerHTML = ROBLOX_GAMES.map((r, i) => `
+    <article class="rbx-item">
+      <div class="rbx-art" style="background:linear-gradient(135deg,hsl(${hues[i % hues.length]} 55% 32%),hsl(${(hues[i % hues.length] + 40) % 360} 50% 20%))">
+        <span class="tag">${r.genre}</span>${r.emo}
+      </div>
+      <div class="rbx-b">
+        <h3>${r.ar} <span style="color:var(--txt-3);font-size:12px">${r.name}</span></h3>
+        <p>${r.note}</p>
+        <div class="rbx-meta">${r.tags.map(t => `<span>#${t}</span>`).join('')}</div>
+        <a class="rbx-go" href="https://www.roblox.com/games/${r.id}/" target="_blank" rel="noopener noreferrer">
+          ▶ افتح اللعبة على روبلوكس ↗
+        </a>
+      </div>
+    </article>`).join('');
+
+  const picks = GAMES_DATA.filter(g => g.flag === 'top' || g.flag === 'hot').slice(0, 6);
+  document.getElementById('freeGrid').innerHTML = gridHTML(picks);
+});
+</script>
+</body>
+</html>
