@@ -3,81 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>عرب بلاي — العب أكثر من ٤٠ لعبة مجانية بدون تحميل</title>
-<meta name="description" content="موقع ألعاب عربي مجاني: أكثر من ٤٠ لعبة تعمل مباشرة في المتصفح بدون تحميل أو تسجيل، بالإضافة إلى دليل أشهر ألعاب روبلوكس.">
+<title>عرب بلاي — ٤٨ لعبة مجانية تعمل مباشرة في المتصفح</title>
+<meta name="description" content="منصة ألعاب عربية مجانية: ٤٨ لعبة تعمل فورًا في المتصفح بدون تحميل أو تسجيل، على الجوال والكمبيوتر، مع دليل عربي لأشهر ألعاب روبلوكس.">
+<link rel="canonical" href="https://arabplay.example/index.html">
+<meta name="theme-color" content="#0a0c13">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="عرب بلاي">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="عرب بلاي — ٤٨ لعبة مجانية تعمل مباشرة في المتصفح">
+<meta property="og:description" content="العب فورًا بدون تحميل أو تسجيل: أكشن، ألغاز، سباق، رياضة وألعاب لاعبَين.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<script>
+  /* ضبط السمة قبل الرسم لتفادي وميض الشاشة */
+  (function(){
+    try{
+      var t = localStorage.getItem('theme');
+      if(!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+      if(t === 'light') document.querySelector('meta[name="theme-color"]').content = '#f5f7fb';
+    }catch(e){ document.documentElement.dataset.theme = 'dark'; }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"عرب بلاي",
+  "inLanguage":"ar",
+  "description":"منصة ألعاب عربية مجانية تعمل مباشرة في المتصفح بدون تحميل.",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://arabplay.example/index.html?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
 </head>
 <body>
 
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
 <header class="header">
-  <button class="burger" id="burger" aria-label="القائمة">☰</button>
-  <a href="index.html" class="logo">
-    <span class="logo-mark">🎮</span>
-    <span>عرب بلاي</span>
-  </a>
-  <div class="search">
-    <span class="ico">🔍</span>
-    <input id="q" type="search" placeholder="ابحث عن لعبة… (ثعبان، سباق، ألغاز)" autocomplete="off">
-    <div class="search-drop" id="drop"></div>
+  <div class="header-in">
+    <button class="burger" id="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sidebar"><span></span></button>
+
+    <a href="index.html" class="logo" aria-label="عرب بلاي — الصفحة الرئيسية">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/>
+          <rect x="2" y="6" width="20" height="12" rx="5"/>
+        </svg>
+      </span>
+      <span class="logo-text"><b>عرب بلاي</b><small>ARAB PLAY</small></span>
+    </a>
+
+    <div class="search" role="search">
+      <label class="sr-only" for="q">ابحث عن لعبة</label>
+      <div class="search-field">
+        <span class="i" aria-hidden="true">🔍</span>
+        <input id="q" type="search" placeholder="ابحث عن لعبة أو تصنيف…" autocomplete="off"
+               role="combobox" aria-expanded="false" aria-controls="drop" aria-autocomplete="list">
+        <span class="kbd" aria-hidden="true">/</span>
+      </div>
+      <div class="search-drop" id="drop"></div>
+    </div>
+
+    <nav class="head-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html" class="active">الرئيسية</a>
+      <a href="index.html?cat=puzzle">الألغاز</a>
+      <a href="index.html?cat=two">لاعبان</a>
+      <a href="roblox.html">روبلوكس</a>
+    </nav>
+
+    <div class="head-actions">
+      <button class="icon-btn" type="button" data-random aria-label="العب لعبة عشوائية" title="لعبة عشوائية">🎲</button>
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الفاتح والداكن" title="تبديل السمة">
+        <span class="sun" aria-hidden="true">☀️</span><span class="moon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
   </div>
-  <nav class="head-links">
-    <a href="index.html">الرئيسية</a>
-    <a href="#" data-cat="puzzle">الألغاز</a>
-    <a href="#" data-cat="two">لاعبان</a>
-    <a href="roblox.html" class="hot">🟥 روبلوكس</a>
-  </nav>
 </header>
 
 <div class="layout">
-  <aside class="sidebar" id="sidebar">
-    <div class="side-title">التصنيفات</div>
-    <div id="cats"></div>
+  <aside class="sidebar" id="sidebar" aria-label="تصفّح التصنيفات">
+    <h2 class="side-title">التصنيفات</h2>
+    <nav id="cats" aria-label="التصنيفات"></nav>
+
     <div class="side-sep"></div>
-    <div class="side-title">اكتشف</div>
-    <a class="side-link" href="roblox.html"><span class="e">🟥</span> ألعاب روبلوكس</a>
-    <div class="side-link" data-jump="recent"><span class="e">🕓</span> لعبت مؤخرًا</div>
-    <div class="side-link" data-jump="new"><span class="e">✨</span> أحدث الألعاب</div>
+    <h2 class="side-title">اكتشف</h2>
+    <nav id="discover" aria-label="اكتشف">
+      <button class="side-link" type="button" data-view="favs"><span class="e" aria-hidden="true">♥</span> المفضلة <span class="n" id="favCount"></span></button>
+      <button class="side-link" type="button" data-view="recent"><span class="e" aria-hidden="true">🕓</span> لعبت مؤخرًا</button>
+      <button class="side-link" type="button" data-view="new"><span class="e" aria-hidden="true">✨</span> أحدث الألعاب</button>
+      <a class="side-link" href="roblox.html"><span class="e" aria-hidden="true">🟥</span> دليل روبلوكس</a>
+    </nav>
+
+    <div class="side-note">
+      <b>لا تعرف ماذا تلعب؟</b>
+      <p>دعنا نختار لك لعبة من بين ٤٨ لعبة.</p>
+      <button class="btn sm block" type="button" data-random>🎲 لعبة عشوائية</button>
+    </div>
   </aside>
 
-  <main class="main">
-    <section class="hero">
+  <main class="main" id="main">
+    <section class="hero" id="hero">
       <div class="hero-in">
-        <h1>العب فورًا — بدون تحميل، بدون تسجيل 🎮</h1>
-        <p>أكثر من <b id="gcount">٤٨</b> لعبة مجانية تعمل مباشرة في متصفحك على الجوال والكمبيوتر: أكشن، ألغاز، سباق، رياضة وألعاب لاعبين. بالإضافة إلى دليل أشهر ألعاب روبلوكس.</p>
-        <div class="hero-btns">
-          <button class="btn" id="randomBtn">🎲 العب لعبة عشوائية</button>
-          <a class="btn ghost" href="roblox.html">🟥 استكشف روبلوكس</a>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> تعمل فورًا في المتصفح — بلا تحميل</p>
+          <h1>العب <span class="grad">٤٨ لعبة</span> مجانية<br>على الجوال والكمبيوتر</h1>
+          <p>أكشن، ألغاز، سباق، رياضة وألعاب لاعبَين — كلها مبرمجة داخل الموقع وتفتح في ثوانٍ، بدون تسجيل وبدون إعلانات مزعجة. مع دليل عربي لأشهر ألعاب روبلوكس.</p>
+          <div class="hero-btns">
+            <button class="btn" type="button" data-random><span class="i" aria-hidden="true">🎲</span> ابدأ اللعب الآن</button>
+            <a class="btn on-dark" href="#featured">تصفّح الألعاب</a>
+          </div>
+          <div class="hero-stats">
+            <div><b id="statGames">٤٨</b><span>لعبة كاملة</span></div>
+            <div><b id="statCats">٩</b><span>تصنيفات</span></div>
+            <div><b>٠</b><span>تحميل أو تسجيل</span></div>
+            <div><b>١٠٠٪</b><span>مجاني</span></div>
+          </div>
         </div>
+        <div class="hero-art" id="heroArt" aria-hidden="true"></div>
       </div>
     </section>
+
+    <nav class="chips" id="chips" aria-label="تصفية سريعة"></nav>
 
     <div id="sections"></div>
   </main>
 </div>
 
 <footer class="footer">
-  <div class="fin">
+  <div class="footer-in">
     <div>
-      <b>عرب بلاي</b>
-      موقع ألعاب عربي مجاني بالكامل.<br>جميع الألعاب مبرمجة داخل الموقع وتعمل بدون إنترنت بعد التحميل الأول.
+      <div class="brand-row">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="5"/>
+          </svg>
+        </span>
+        <b>عرب بلاي</b>
+      </div>
+      <p>منصة ألعاب عربية مجانية بالكامل. كل لعبة هنا مبرمجة داخل الموقع وتعمل مباشرة في المتصفح، بدون تحميل وبدون حساب.</p>
     </div>
     <div>
-      <b>روابط</b>
-      <a href="index.html">الرئيسية</a> · <a href="roblox.html">روبلوكس</a>
+      <h4>تصفّح</h4>
+      <ul>
+        <li><a href="index.html">كل الألعاب</a></li>
+        <li><a href="index.html?cat=puzzle">ألعاب الألغاز</a></li>
+        <li><a href="index.html?cat=arcade">ألعاب الأركيد</a></li>
+        <li><a href="index.html?cat=two">ألعاب لاعبَين</a></li>
+      </ul>
     </div>
     <div>
-      <b>ملاحظة</b>
-      قسم روبلوكس دليل إرشادي فقط، وروابطه تفتح الموقع الرسمي roblox.com.<br>
-      روبلوكس علامة تجارية مملوكة لشركة Roblox Corporation ولا يوجد أي ارتباط رسمي بيننا.
+      <h4>أقسام</h4>
+      <ul>
+        <li><a href="index.html?cat=racing">سباق</a></li>
+        <li><a href="index.html?cat=sports">رياضة</a></li>
+        <li><a href="index.html?cat=brain">ذكاء ومهارة</a></li>
+        <li><a href="roblox.html">دليل روبلوكس</a></li>
+      </ul>
     </div>
+    <div>
+      <h4>معلومات</h4>
+      <p>لا نطلب أي بيانات شخصية. تُحفظ نتائجك ومفضّلتك في متصفحك فقط (localStorage).</p>
+      <p style="margin-top:10px">روبلوكس علامة تجارية مملوكة لشركة Roblox Corporation، ولا يوجد أي ارتباط رسمي بيننا.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year">٢٠٢٦</span> عرب بلاي — جميع الألعاب من تطويرنا.</span>
+    <span class="spacer"></span>
+    <span>صُنع بـ ♥ للاعبين العرب</span>
   </div>
 </footer>
 
 <script src="js/data.js"></script>
+<script src="js/ui.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -4,79 +4,174 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>العب الآن — عرب بلاي</title>
+<meta name="description" content="العب مجانًا مباشرة في المتصفح بدون تحميل أو تسجيل على منصة عرب بلاي.">
+<meta name="theme-color" content="#0a0c13">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="عرب بلاي">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<script>
+  (function(){
+    try{
+      var t = localStorage.getItem('theme');
+      if(!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+      if(t === 'light') document.querySelector('meta[name="theme-color"]').content = '#f5f7fb';
+    }catch(e){ document.documentElement.dataset.theme = 'dark'; }
+  })();
+</script>
 </head>
 <body>
 
+<a class="skip-link" href="#main">تخطَّ إلى اللعبة</a>
+
 <header class="header">
-  <a href="index.html" class="logo"><span class="logo-mark">🎮</span><span>عرب بلاي</span></a>
-  <div class="search">
-    <span class="ico">🔍</span>
-    <input id="q" type="search" placeholder="ابحث عن لعبة…" autocomplete="off">
-    <div class="search-drop" id="drop"></div>
+  <div class="header-in">
+    <a href="index.html" class="logo" aria-label="عرب بلاي — الصفحة الرئيسية">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="5"/>
+        </svg>
+      </span>
+      <span class="logo-text"><b>عرب بلاي</b><small>ARAB PLAY</small></span>
+    </a>
+
+    <div class="search" role="search">
+      <label class="sr-only" for="q">ابحث عن لعبة</label>
+      <div class="search-field">
+        <span class="i" aria-hidden="true">🔍</span>
+        <input id="q" type="search" placeholder="ابحث عن لعبة أخرى…" autocomplete="off"
+               role="combobox" aria-expanded="false" aria-controls="drop" aria-autocomplete="list">
+        <span class="kbd" aria-hidden="true">/</span>
+      </div>
+      <div class="search-drop" id="drop"></div>
+    </div>
+
+    <nav class="head-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">كل الألعاب</a>
+      <a href="index.html?view=favs">المفضلة</a>
+      <a href="roblox.html">روبلوكس</a>
+    </nav>
+
+    <div class="head-actions">
+      <button class="icon-btn" type="button" data-random aria-label="العب لعبة عشوائية" title="لعبة عشوائية">🎲</button>
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الفاتح والداكن" title="تبديل السمة">
+        <span class="sun" aria-hidden="true">☀️</span><span class="moon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
   </div>
-  <nav class="head-links">
-    <a href="index.html">← كل الألعاب</a>
-    <a href="roblox.html" class="hot">🟥 روبلوكس</a>
-  </nav>
 </header>
 
-<div class="play-wrap">
-  <div class="play-main">
-    <div class="stage">
-      <div class="stage-bar">
-        <span class="g-emo" id="gEmo">🎮</span>
-        <span class="g-name" id="gName">تحميل…</span>
-        <div class="hud">
-          <span class="chip">النقاط: <b id="score">0</b></span>
-          <span class="chip best">الأفضل: <b id="best">0</b></span>
-          <span class="chip" id="label" style="display:none"></span>
-          <button class="icon-btn" id="btnRestart" title="إعادة">↻</button>
-          <button class="icon-btn" id="btnSound" title="الصوت">🔊</button>
-          <button class="icon-btn" id="btnFull" title="ملء الشاشة">⛶</button>
-        </div>
-      </div>
+<main class="play-wrap" id="main">
+  <nav class="breadcrumb" aria-label="مسار التنقل">
+    <a href="index.html">الرئيسية</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <a href="index.html" id="crumbCat">الألعاب</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <span aria-current="page" id="crumbGame">…</span>
+  </nav>
 
-      <div class="canvas-box" id="canvasBox">
-        <canvas id="game-canvas"></canvas>
-        <div class="overlay on" id="overlay">
-          <div class="ov-card">
-            <h3 id="ovTitle">جاهز للعب؟</h3>
-            <p id="ovSub">اضغط الزر للبدء</p>
-            <div class="sc" id="ovScore" style="display:none"></div>
-            <button class="btn" id="ovBtn">▶ ابدأ اللعب</button>
+  <div class="play-grid">
+    <div class="play-main">
+      <div class="stage" id="stage">
+        <div class="stage-bar">
+          <div class="stage-id">
+            <span class="g-emo" id="gEmo" aria-hidden="true">🎮</span>
+            <span>
+              <span class="g-name" id="gName">تحميل…</span>
+              <span class="g-cat" id="gCat"></span>
+            </span>
+          </div>
+          <div class="hud">
+            <span class="stat">النقاط <b id="score">٠</b></span>
+            <span class="stat best">الأفضل <b id="best">٠</b></span>
+            <span class="stat" id="label" hidden></span>
+            <span class="hud-sep" aria-hidden="true"></span>
+            <button class="icon-btn" id="btnPause" type="button" aria-label="إيقاف مؤقت (P)" title="إيقاف مؤقت — P">⏸</button>
+            <button class="icon-btn" id="btnRestart" type="button" aria-label="إعادة اللعب (R)" title="إعادة — R">↻</button>
+            <button class="icon-btn" id="btnSound" type="button" aria-label="كتم الصوت (M)" title="الصوت — M" aria-pressed="false">🔊</button>
+            <button class="icon-btn" id="btnFull" type="button" aria-label="ملء الشاشة (F)" title="ملء الشاشة — F">⛶</button>
           </div>
         </div>
-      </div>
 
-      <div class="touch-pad" id="touchPad">
-        <div class="dpad" id="dpad">
-          <button class="sp"></button><button data-k="ArrowUp">▲</button><button class="sp"></button>
-          <button data-k="ArrowRight">►</button><button class="sp"></button><button data-k="ArrowLeft">◄</button>
-          <button class="sp"></button><button data-k="ArrowDown">▼</button><button class="sp"></button>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="game-canvas" aria-label="منطقة اللعب" role="img"></canvas>
+          <div class="overlay on" id="overlay">
+            <div class="ov-card">
+              <div class="ico" id="ovIcon" aria-hidden="true">🎮</div>
+              <h3 id="ovTitle">جاهز للعب؟</h3>
+              <p id="ovSub">اضغط زر البدء أو مفتاح المسافة</p>
+              <div class="ov-score" id="ovScore" hidden>
+                <div><span>نتيجتك</span><b id="ovS">٠</b></div>
+                <div><span>أفضل نتيجة</span><b id="ovB">٠</b></div>
+              </div>
+              <div id="ovRecord" hidden><span class="ov-record">🏆 رقم قياسي جديد!</span></div>
+              <div class="ov-btns">
+                <button class="btn" id="ovBtn" type="button">▶ ابدأ اللعب</button>
+                <a class="btn ghost" href="index.html">كل الألعاب</a>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="act-btns" id="actBtns"></div>
+
+        <div class="touch-pad" id="touchPad">
+          <div class="dpad" id="dpad">
+            <button class="sp" type="button" tabindex="-1" aria-hidden="true"></button>
+            <button type="button" data-k="ArrowUp" aria-label="أعلى">▲</button>
+            <button class="sp" type="button" tabindex="-1" aria-hidden="true"></button>
+            <button type="button" data-k="ArrowRight" aria-label="يمين">►</button>
+            <button class="sp" type="button" tabindex="-1" aria-hidden="true"></button>
+            <button type="button" data-k="ArrowLeft" aria-label="يسار">◄</button>
+            <button class="sp" type="button" tabindex="-1" aria-hidden="true"></button>
+            <button type="button" data-k="ArrowDown" aria-label="أسفل">▼</button>
+            <button class="sp" type="button" tabindex="-1" aria-hidden="true"></button>
+          </div>
+          <div class="act-btns" id="actBtns"></div>
+        </div>
       </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="iName">—</h2>
+          <span class="spacer"></span>
+          <button class="icon-btn" id="btnFav" type="button" aria-pressed="false" aria-label="أضف إلى المفضلة" title="المفضلة">♡</button>
+          <button class="btn ghost sm" id="btnShare" type="button">🔗 مشاركة</button>
+        </div>
+        <p id="iDesc"></p>
+        <div class="tags" id="iTags" style="margin-top:14px"></div>
+      </section>
+
+      <section class="panel">
+        <h2>🎯 كيف تلعب</h2>
+        <ul class="howto" id="iHow"></ul>
+        <h3>اختصارات لوحة المفاتيح</h3>
+        <div class="shortcuts" id="iKeys"></div>
+      </section>
     </div>
 
-    <div class="info-card">
-      <h2 id="iName">—</h2>
-      <p id="iDesc"></p>
-      <div class="how" id="iHow"></div>
-    </div>
+    <aside class="play-aside" aria-labelledby="relTitle">
+      <div class="sec-head"><h2 id="relTitle" style="font-size:16px"><span aria-hidden="true">🎲</span> ألعاب مشابهة</h2></div>
+      <div id="related"></div>
+      <a class="btn ghost block" href="index.html" style="margin-top:14px">تصفّح كل الألعاب</a>
+    </aside>
   </div>
+</main>
 
-  <aside class="play-side">
-    <div class="sec-head"><h2 style="font-size:16px">🎲 ألعاب مشابهة</h2></div>
-    <div id="related"></div>
-  </aside>
-</div>
+<footer class="footer">
+  <div class="footer-bottom">
+    <span>© <span id="year">٢٠٢٦</span> عرب بلاي — تُحفظ نتائجك في متصفحك فقط.</span>
+    <span class="spacer"></span>
+    <a href="index.html">كل الألعاب</a>
+  </div>
+</footer>
 
 <script src="js/data.js"></script>
+<script src="js/ui.js"></script>
 <script src="js/engine.js"></script>
 <!-- حزم الألعاب -->
 <script src="games/pack-arcade1.js"></script>
@@ -87,7 +182,6 @@
 <script src="games/pack-puzzle2.js"></script>
 <script src="games/pack-board.js"></script>
 <script src="games/pack-brain.js"></script>
-<script src="js/app.js"></script>
 <script src="js/player.js"></script>
 </body>
 </html>

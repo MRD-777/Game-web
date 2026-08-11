@@ -49,7 +49,7 @@
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       this.keys = Object.create(null);
       this.pointer = { x: 0, y: 0, down: false };
-      this.running = false; this.ended = false;
+      this.running = false; this.ended = false; this.paused = false;
       this.bindInput();
       this.buildAPI();
     }
@@ -57,12 +57,18 @@
     /* --- الإدخال --- */
     bindInput() {
       const BLOCK = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'Space'];
+      /* تجاهل الكتابة داخل حقول الإدخال (البحث في الهيدر مثلًا) */
+      const typing = (t) => !!t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable);
       this._kd = (e) => {
+        if (typing(e.target)) return;
         const k = e.key;
         if (BLOCK.includes(k)) e.preventDefault();
         if (!this.keys[k]) { this.keys[k] = true; this.emit('keydown', k, e); }
       };
-      this._ku = (e) => { this.keys[e.key] = false; this.emit('keyup', e.key, e); };
+      this._ku = (e) => {
+        if (typing(e.target)) return;
+        this.keys[e.key] = false; this.emit('keyup', e.key, e);
+      };
       window.addEventListener('keydown', this._kd);
       window.addEventListener('keyup', this._ku);
 
@@ -177,6 +183,7 @@
 
     start() {
       this.ended = false;
+      this.paused = false;
       this.ui.hideOverlay();
       this.ui.setScore(0);
       this.ui.setBest(this.getBest());
@@ -186,6 +193,21 @@
       if (!this.running) { this.running = true; this.last = performance.now(); requestAnimationFrame(this.tick.bind(this)); }
     }
     restart() { this.start(); }
+
+    /* --- الإيقاف المؤقت --- */
+    canPause() { return this.running && !this.ended && !!this.state; }
+    pause() {
+      if (!this.canPause() || this.paused) return false;
+      this.paused = true;
+      Object.keys(this.keys).forEach(k => { this.keys[k] = false; });
+      return true;
+    }
+    resume() {
+      if (!this.paused) return false;
+      this.paused = false;
+      this.last = performance.now();
+      return true;
+    }
 
     finish(title, sub, won) {
       if (this.ended) return;
@@ -201,7 +223,7 @@
       let dt = (now - this.last) / 1000;
       this.last = now;
       if (dt > .1) dt = .1;
-      if (!this.ended && !document.hidden && this.state) {
+      if (!this.ended && !this.paused && !document.hidden && this.state) {
         try {
           if (this.state.update) this.state.update(dt);
           if (this.state.draw) this.state.draw();
